@@ -1,0 +1,128 @@
+{% extends "orders/base.html" %}
+
+{% block title %}Тапсырыстар тізімі · CafeStat{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4 text-primary">Барлық тапсырыстар тізімі</h1>
+
+  <!-- Сүзгілеу (Фильтрация) блогы -->
+  <div class="card p-3 shadow-sm border-0 mb-4">
+    <form method="get" class="row g-3 align-items-end">
+
+      <div class="col-md-3">
+        <label for="category" class="form-label fw-bold">Категория:</label>
+        <select name="category" id="category" class="form-select">
+          <option value="">Барлығы</option>
+          <option value="FOOD" {% if selected_category == "FOOD" %}selected{% endif %}>Тағам</option>
+          <option value="DRINK" {% if selected_category == "DRINK" %}selected{% endif %}>Сусын</option>
+          <option value="DESSERT" {% if selected_category == "DESSERT" %}selected{% endif %}>Десерт</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label for="status" class="form-label fw-bold">Мәртебесі:</label>
+        <select name="status" id="status" class="form-select">
+          <option value="">Барлығы</option>
+          <option value="COMPLETED" {% if selected_status == "COMPLETED" %}selected{% endif %}>Орындалды</option>
+          <option value="PENDING" {% if selected_status == "PENDING" %}selected{% endif %}>Күтілуде</option>
+          <option value="CANCELLED" {% if selected_status == "CANCELLED" %}selected{% endif %}>Бас тартылды</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label for="payment_method" class="form-label fw-bold">Төлем түрі:</label>
+        <select name="payment_method" id="payment_method" class="form-select">
+          <option value="">Барлығы</option>
+          <option value="CASH" {% if selected_payment == "CASH" %}selected{% endif %}>Қолма-қол</option>
+          <option value="CARD" {% if selected_payment == "CARD" %}selected{% endif %}>Карта</option>
+          <option value="QR" {% if selected_payment == "QR" %}selected{% endif %}>Kaspi QR</option>
+        </select>
+      </div>
+
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary w-100">Сүзу</button>
+        <a href="{% url 'order_list' %}" class="btn btn-outline-secondary">Тазалау</a>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Тапсырыстар кестесі -->
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Тапсырыс №</th>
+          <th>Атауы</th>
+          <th>Категория</th>
+          <th>Бағасы</th>
+          <th>Саны</th>
+          <th>Жалпы сомасы</th>
+          <th>Төлем түрі</th>
+          <th>Толығырақ</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in page_obj %}
+        <tr>
+          <td class="fw-bold">{{ order.order_number }}</td>
+          <td>{{ order.item_name }}</td>
+          <td>{{ order.get_category_display|default:order.category }}</td>
+          <td>{{ order.price }} ₸</td>
+          <td>{{ order.quantity }}</td>
+          <td>{{ order.total_amount }} ₸</td>
+          <td>{{ order.get_payment_method_display|default:order.payment_method }}</td>
+          <td>
+            <a href="{% url 'order_detail' order.pk %}" class="btn btn-sm btn-outline-primary">Ашу</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8" class="text-center py-4 text-muted">Тапсырыстар табылмады.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Пагинация (Беттерді ауыстыру блогы - әр бетте 20 тапсырыс) -->
+  {% if page_obj.has_other_pages %}
+  <nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+
+      <!-- Кейін (Алдыңғы бет) -->
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if selected_status %}&status={{ selected_status }}{% endif %}{% if selected_payment %}&payment_method={{ selected_payment }}{% endif %}">Кейін</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Кейін</span></li>
+      {% endif %}
+
+      <!-- Бет нөмірлері -->
+      {% for i in page_obj.paginator.page_range %}
+        {% if page_obj.number == i %}
+          <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+        {% else %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ i }}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if selected_status %}&status={{ selected_status }}{% endif %}{% if selected_payment %}&payment_method={{ selected_payment }}{% endif %}">{{ i }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+
+      <!-- Алға (Келесі бет) -->
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if selected_status %}&status={{ selected_status }}{% endif %}{% if selected_payment %}&payment_method={{ selected_payment }}{% endif %}">Алға</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Алға</span></li>
+      {% endif %}
+
+    </ul>
+  </nav>
+  {% endif %}
+
+</div>
+{% endblock %}

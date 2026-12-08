@@ -1,0 +1,75 @@
+{% extends "orders/base.html" %}
+{% load static %}
+
+{% block title %}Жоба туралы · CafeStat{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Негізгі тақырып пен кіріспе -->
+  <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+    <div class="container-fluid py-3">
+      <h1 class="display-5 fw-bold text-primary">CafeStat Жобасы Тұралы</h1>
+      <p class="col-md-10 fs-4 text-muted">
+        <strong>CafeStat</strong> — кафе мен мейрамхана сатылымдарын талдауға, тапсырыстарды есепке алуға және бизнес көрсеткіштерін визуалды түрде бақылауға арналған веб-қосымша.
+      </p>
+    </div>
+  </div>
+
+  <div class="row align-items-md-stretch g-4">
+    <!-- Жобаның функционалы -->
+    <div class="col-md-6">
+      <div class="h-100 p-4 bg-white border rounded-3 shadow-sm">
+        <h3 class="text-primary mb-3"><i class="bi bi-gear-wide-connected"></i> Негізгі Мүмкіндіктер</h3>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex align-items-center">
+            <span class="badge bg-primary rounded-pill me-3">1</span>
+            <div><strong>CSV арқылы жүктеу & Тазалау:</strong> Деректерді тексеру, қате уақыт пен жарамсыз сандарды фильтрациялау.</div>
+          </li>
+          <li class="list-group-item d-flex align-items-center">
+            <span class="badge bg-primary rounded-pill me-3">2</span>
+            <div><strong>Pandas Аналитикасы:</strong> Категориялар, төлем түрлері мен тапсырыс мәртебелері бойынша жиынтық кестелер (KPI).</div>
+          </li>
+          <li class="list-group-item d-flex align-items-center">
+            <span class="badge bg-primary rounded-pill me-3">3</span>
+            <div><strong>Matplotlib Графиктері:</strong> Сатылымдар динамикасы мен өтімді тағамдарды визуалды диаграммалар түрінде бейнелеу.</div>
+          </li>
+          <li class="list-group-item d-flex align-items-center">
+            <span class="badge bg-primary rounded-pill me-3">4</span>
+            <div><strong>Авто-тестілеу:</strong> Жүйе тұрақтылығын тексеруге арналған модульдік тесттер.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Технологиялық стек -->
+    <div class="col-md-6">
+      <div class="h-100 p-4 bg-white border rounded-3 shadow-sm">
+        <h3 class="text-primary mb-3"><i class="bi bi-code-slash"></i> Қолданылған Технологиялар</h3>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge bg-dark fs-6">Python 3.x</span>
+          <span class="badge bg-success fs-6">Django 5.x</span>
+          <span class="badge bg-info text-dark fs-6">Pandas</span>
+          <span class="badge bg-warning text-dark fs-6">Matplotlib</span>
+          <span class="badge bg-secondary fs-6">SQLite</span>
+          <span class="badge bg-primary fs-6">Bootstrap 5</span>
+        </div>
+        <p class="text-muted">
+          Жоба қабатты архитектураға бөлінген: ORM өңдеу (<code>services.py</code>), аналитика (<code>analytics.py</code>), график өндіру (<code>charts.py</code>) және деректерді тазалау (<code>cleaning.py</code>) логикалары бір-бірінен тәуелсіз жұмыс істейді.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Автор туралы ақпарат -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="p-4 bg-white border rounded-3 shadow-sm">
+        <h3 class="text-primary mb-3"><i class="bi bi-person-badge"></i> Жоба Авторы</h3>
+        <p class="mb-1"><strong>Әзірлеуші:</strong> Болат Дамир</p>
+        <p class="mb-1"><strong>Университет:</strong> Л.Н. Гумилев атындағы Еуразия ұлттық университеті (ЕНУ)</p>
+        <p class="mb-0 text-muted">Астана қ., 2026 жыл</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+orders/static/orders/charts/*.png
+.idea/
+.vscode/

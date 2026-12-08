@@ -1,0 +1,38 @@
+{% extends "orders/base.html" %}
+{% load static %}
+
+{% block title %}Графиктер · CafeStat{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-2 text-primary fw-bold">Matplotlib графиктері</h1>
+  <p class="text-muted mb-4">Графиктер әр ашылғанда қайта салынып, <code>orders/static/orders/charts/</code> қалтасына сақталады.</p>
+
+  <section class="row g-4">
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm border-0">
+        <h5 class="card-title text-secondary mb-3">Категориялар бойынша</h5>
+        <img class="img-fluid rounded" src="{% static 'orders/charts/sales_by_category.png' %}?v={{ stamp }}" alt="Категориялар бойынша график">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm border-0">
+        <h5 class="card-title text-secondary mb-3">Төлем түрлері бойынша</h5>
+        <img class="img-fluid rounded" src="{% static 'orders/charts/payment_share.png' %}?v={{ stamp }}" alt="Төлем түрлері диаграммасы">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm border-0">
+        <h5 class="card-title text-secondary mb-3">Күн сайынғы тапсырыстар</h5>
+        <img class="img-fluid rounded" src="{% static 'orders/charts/sales_per_day.png' %}?v={{ stamp }}" alt="Күн сайынғы тапсырыстар графигі">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm border-0">
+        <h5 class="card-title text-secondary mb-3">Ең өтімді тағамдар</h5>
+        <img class="img-fluid rounded" src="{% static 'orders/charts/top_items.png' %}?v={{ stamp }}" alt="Ең өтімді тағамдар графигі">
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

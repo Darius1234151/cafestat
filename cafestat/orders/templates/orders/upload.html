@@ -1,0 +1,40 @@
+{% extends "orders/base.html" %}
+{% block title %}CSV жүктеу · CafeStat{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4 text-primary">Тапсырыстарды CSV файлынан жүктеу</h1>
+
+  <div class="card p-4 shadow-sm border-0 mb-4">
+    <p class="text-muted">
+      Файл UTF-8 кодтауында болып, мына бағандарды қамтуы тиіс:<br>
+      <code>order_number, item_name, category, quantity, price, total_amount, status, payment_method, created_at</code><br>
+      Уақыт форматы: <code>2026-10-05 14:30:00</code>
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary mt-2">Жүктеу және тазалау</button>
+    </form>
+  </div>
+
+  {% if report %}
+  <div class="card p-4 shadow-sm border-0">
+    <h3 class="text-secondary mb-3">Тазалау есебі</h3>
+    <table class="table table-bordered">
+      <tbody>
+        <tr><td>Файлдағы барлық жол</td><td><strong>{{ report.total }}</strong></td></tr>
+        <tr><td>Уақыты жарамсыз жолдар</td><td><span class="text-danger">{{ report.invalid_timestamp }}</span></td></tr>
+        <tr><td>Сандық мәндері қате (саны/бағасы)</td><td><span class="text-danger">{{ report.invalid_numbers }}</span></td></tr>
+        <tr><td>Қайталанған тапсырыстар</td><td><span class="text-warning">{{ report.duplicates }}</span></td></tr>
+        <tr class="table-success">
+          <td><b>Базаға сәтті сақталғаны</b></td>
+          <td><b>{{ report.saved }}</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

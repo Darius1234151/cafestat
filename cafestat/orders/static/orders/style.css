@@ -1,0 +1,52 @@
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.table thead {
+    background-color: #343a40;
+    color: #ffffff;
+}
+
+
+.badge {
+    padding: 0.5em 0.75em;
+    font-weight: 500;
+}
+
+.img-fluid {
+    border-radius: 8px;
+    max-width: 100%;
+    height: auto;
+}

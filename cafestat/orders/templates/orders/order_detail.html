@@ -1,0 +1,16 @@
+{% extends 'orders/base.html' %}
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h2>Тапсырыс №{{ order.order_number }}</h2>
+    <hr>
+    <p><strong>Тағам/Сусын:</strong> {{ order.item_name }}</p>
+    <p><strong>Категория:</strong> {{ order.get_category_display }}</p>
+    <p><strong>Саны:</strong> {{ order.quantity }}</p>
+    <p><strong>Бирлік бағасы:</strong> {{ order.price }} ₸</p>
+    <p><strong>Жалпы сомасы:</strong> {{ order.total_amount }} ₸</p>
+    <p><strong>Мәртебесі:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Төлем тәсілі:</strong> {{ order.get_payment_method_display }}</p>
+    <p><strong>Уақыты:</strong> {{ order.created_at|date:"Y-m-d H:i" }}</p>
+    <a href="{% url 'order_list' %}" class="btn btn-secondary mt-3">Тізімге оралу</a>
+</div>
+{% endblock %}

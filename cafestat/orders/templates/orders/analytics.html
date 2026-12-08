@@ -1,0 +1,77 @@
+{% extends "orders/base.html" %}
+{% load static %}
+
+{% block title %}Талдау · CafeStat{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4 text-primary">Pandas арқылы тапсырыстарды талдау</h1>
+
+  <!-- KPI Карточкалары -->
+  <section class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm border-0 bg-light text-center">
+        <span class="fs-2 fw-bold text-dark">{{ stats.total_orders }}</span>
+        <span class="text-muted">Барлық тапсырыс</span>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm border-0 bg-light text-center">
+        <span class="fs-2 fw-bold text-success">{{ stats.total_revenue }} ₸</span>
+        <span class="text-muted">Жалпы түсім</span>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm border-0 bg-light text-center">
+        <span class="fs-2 fw-bold text-primary">{{ stats.avg_check }} ₸</span>
+        <span class="text-muted">Орташа чек</span>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm border-0 bg-light text-center">
+        <span class="fs-2 fw-bold text-danger">{{ stats.cancelled }}</span>
+        <span class="text-muted">Бас тартылғандар</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Кестелер блогы (DataFrame.to_html() |safe арқылы) -->
+  <section class="row g-4 mb-4">
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm h-100 border-0">
+        <h4 class="text-secondary mb-3">Категориялар бойынша</h4>
+        <div class="table-responsive">
+          {{ category_table|safe }}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm h-100 border-0">
+        <h4 class="text-secondary mb-3">Төлем түрлері бойынша</h4>
+        <div class="table-responsive">
+          {{ payment_table|safe }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm h-100 border-0">
+        <h4 class="text-secondary mb-3">Тапсырыс мәртебелері</h4>
+        <div class="table-responsive">
+          {{ status_table|safe }}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm h-100 border-0">
+        <h4 class="text-secondary mb-3">Ең көп сатылған тағамдар (Top-10)</h4>
+        <div class="table-responsive">
+          {{ top_items_table|safe }}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
